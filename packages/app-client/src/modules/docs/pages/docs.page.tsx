@@ -1,6 +1,6 @@
+import { cn } from '@/modules/shared/style/cn';
 import { Button } from '@/modules/ui/components/button';
 import { Card, CardContent } from '@/modules/ui/components/card';
-import { cn } from '@/modules/shared/style/cn';
 import { A, useParams } from '@solidjs/router';
 import { type Component, Match, Show, Switch } from 'solid-js';
 
@@ -53,8 +53,18 @@ const OverviewSection: Component = () => (
           <li>Optionally attach one or multiple files.</li>
           <li>Set a custom or generated password if desired.</li>
           <li>Choose an expiration delay (1h, 1d, 1w, or 1m).</li>
-          <li>Toggle <strong class="text-foreground">Delete after reading</strong> for one-time viewing.</li>
-          <li>Click <strong class="text-foreground">Create note</strong> and share the generated link or QR code.</li>
+          <li>
+            Toggle
+            <strong class="text-foreground">Delete after reading</strong>
+            {' '}
+            for one-time viewing.
+          </li>
+          <li>
+            Click
+            <strong class="text-foreground">Create note</strong>
+            {' '}
+            and share the generated link or QR code.
+          </li>
         </ol>
       </Card>
 
@@ -66,7 +76,11 @@ const OverviewSection: Component = () => (
         <ol class="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside leading-relaxed">
           <li>Open the shared URL in any modern browser.</li>
           <li>If self-destruct is enabled, confirm the warning prompt before revealing.</li>
-          <li>The note is NOT deleted until you click <strong class="text-foreground">I understand, show me the note</strong>.</li>
+          <li>
+            The note is NOT deleted until you click
+            <strong class="text-foreground">I understand, show me the note</strong>
+            .
+          </li>
           <li>Enter the password if the sender enabled password protection.</li>
           <li>Your browser decrypts the text and attached files locally.</li>
         </ol>
@@ -79,7 +93,18 @@ const OverviewSection: Component = () => (
         QR Code & File Attachments
       </h2>
       <p class="text-sm text-muted-foreground leading-relaxed">
-        After creating a note, a scannable QR code is generated entirely in your browser (using no third-party services, so your encryption key is never leaked). You can download the QR code as a <strong class="text-foreground">PNG</strong> or <strong class="text-foreground">SVG</strong>, or copy the SVG markup. Recipients with multiple attached files can download them individually or together as a single <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">note-files.zip</code> archive.
+        After creating a note, a scannable QR code is generated entirely in your browser (using no third-party services, so your encryption key is never leaked). You can download the QR code as a
+        {' '}
+        <strong class="text-foreground">PNG</strong>
+        {' '}
+        or
+        {' '}
+        <strong class="text-foreground">SVG</strong>
+        , or copy the SVG markup. Recipients with multiple attached files can download them individually or together as a single
+        {' '}
+        <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">note-files.zip</code>
+        {' '}
+        archive.
       </p>
     </Card>
   </div>
@@ -102,19 +127,42 @@ const SecuritySection: Component = () => (
       <h2 class="font-semibold text-base">Client-Side Encryption Pipeline</h2>
       <ol class="text-sm text-muted-foreground space-y-2.5 list-decimal list-inside leading-relaxed">
         <li>
-          <strong class="text-foreground">Base Key Generation:</strong> A random 32-byte key is generated in your browser via <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">crypto.getRandomValues</code>.
+          <strong class="text-foreground">Base Key Generation:</strong>
+          {' '}
+          A random 32-byte key is generated in your browser via
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">crypto.getRandomValues</code>
+          .
         </li>
         <li>
-          <strong class="text-foreground">Key Derivation:</strong> The base key and optional UTF-8 password are combined and passed through <strong class="text-foreground">PBKDF2 (SHA-256, 100,000 iterations)</strong> to derive a 256-bit AES-GCM master key.
+          <strong class="text-foreground">Key Derivation:</strong>
+          {' '}
+          The base key and optional UTF-8 password are combined and passed through
+          <strong class="text-foreground">PBKDF2 (SHA-256, 100,000 iterations)</strong>
+          {' '}
+          to derive a 256-bit AES-GCM master key.
         </li>
         <li>
-          <strong class="text-foreground">Serialization:</strong> Note text and attached files are packed into a compact binary <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">cbor-array</code> buffer.
+          <strong class="text-foreground">Serialization:</strong>
+          {' '}
+          Note text and attached files are packed into a compact binary
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">cbor-array</code>
+          {' '}
+          buffer.
         </li>
         <li>
-          <strong class="text-foreground">Authenticated Encryption:</strong> The buffer is encrypted using <strong class="text-foreground">AES-256-GCM</strong> with a fresh random 12-byte IV, producing <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">base64url(iv):base64url(ciphertext)</code>.
+          <strong class="text-foreground">Authenticated Encryption:</strong>
+          {' '}
+          The buffer is encrypted using
+          <strong class="text-foreground">AES-256-GCM</strong>
+          {' '}
+          with a fresh random 12-byte IV, producing
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">base64url(iv):base64url(ciphertext)</code>
+          .
         </li>
         <li>
-          <strong class="text-foreground">Zero-Knowledge Upload:</strong> Only the encrypted string and minimal lifecycle metadata (expiration delay and delete-after-reading flag) are sent to the server.
+          <strong class="text-foreground">Zero-Knowledge Upload:</strong>
+          {' '}
+          Only the encrypted string and minimal lifecycle metadata (expiration delay and delete-after-reading flag) are sent to the server.
         </li>
       </ol>
     </Card>
@@ -122,7 +170,15 @@ const SecuritySection: Component = () => (
     <Card class="sealed-surface border-border/80 rounded-xl p-5 space-y-3">
       <h2 class="font-semibold text-base">How URL Hash Fragments Protect Your Key</h2>
       <p class="text-sm text-muted-foreground leading-relaxed">
-        Web browsers <strong class="text-foreground">never</strong> send anything after the <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">#</code> symbol to the server. Sealednotes stores the decryption key and display flags strictly inside this hash fragment:
+        Web browsers
+        {' '}
+        <strong class="text-foreground">never</strong>
+        {' '}
+        send anything after the
+        {' '}
+        <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">#</code>
+        {' '}
+        symbol to the server. Sealednotes stores the decryption key and display flags strictly inside this hash fragment:
       </p>
       <CodeBlock
         label="Shareable URL formats"
@@ -155,7 +211,16 @@ const DeletionSection: Component = () => (
           1. Delete After Reading (Self-Destruct)
         </h2>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          When a recipient clicks <strong class="text-foreground">I understand, show me the note</strong>, the server fetches the encrypted payload and immediately removes the key and its metadata from Cloudflare KV using <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">removeItem(noteId, &#123; removeMeta: true &#125;)</code>. Any subsequent visit or refresh returns <strong class="text-foreground">Note not found</strong>.
+          When a recipient clicks
+          {' '}
+          <strong class="text-foreground">I understand, show me the note</strong>
+          , the server fetches the encrypted payload and immediately removes the key and its metadata from Cloudflare KV using
+          {' '}
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">removeItem(noteId, &#123; removeMeta: true &#125;)</code>
+          . Any subsequent visit or refresh returns
+          {' '}
+          <strong class="text-foreground">Note not found</strong>
+          .
         </p>
       </Card>
 
@@ -165,7 +230,24 @@ const DeletionSection: Component = () => (
           2. Automatic Expiration (TTL)
         </h2>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          Every note created in the web UI requires an expiration window: <strong class="text-foreground">1 hour</strong>, <strong class="text-foreground">1 day</strong>, <strong class="text-foreground">1 week</strong>, or <strong class="text-foreground">1 month</strong> (API range: 10 minutes to 30 days). The server writes notes to Cloudflare KV with the native <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">expirationTtl</code> option, so Cloudflare automatically deletes the record once the timer expires — even if nobody ever opens the link.
+          Every note created in the web UI requires an expiration window:
+          {' '}
+          <strong class="text-foreground">1 hour</strong>
+          ,
+          {' '}
+          <strong class="text-foreground">1 day</strong>
+          ,
+          {' '}
+          <strong class="text-foreground">1 week</strong>
+          , or
+          {' '}
+          <strong class="text-foreground">1 month</strong>
+          {' '}
+          (API range: 10 minutes to 30 days). The server writes notes to Cloudflare KV with the native
+          {' '}
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">expirationTtl</code>
+          {' '}
+          option, so Cloudflare automatically deletes the record once the timer expires — even if nobody ever opens the link.
         </p>
       </Card>
 
@@ -175,7 +257,10 @@ const DeletionSection: Component = () => (
           3. Read-Time Expiry Safeguard
         </h2>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          Before serving any note, the server checks its expiration timestamp. If a note has expired, the server deletes it immediately and returns <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">404 Note not found</code>. Because Cloudflare KV is globally distributed, edge cache eviction in distant regions can rarely take a few seconds after deletion, though the underlying record is removed immediately.
+          Before serving any note, the server checks its expiration timestamp. If a note has expired, the server deletes it immediately and returns
+          {' '}
+          <code class="px-1.5 py-0.5 rounded bg-muted text-xs font-mono">404 Note not found</code>
+          . Because Cloudflare KV is globally distributed, edge cache eviction in distant regions can rarely take a few seconds after deletion, though the underlying record is removed immediately.
         </p>
       </Card>
     </div>
@@ -196,7 +281,12 @@ const CliSection: Component = () => (
     </div>
 
     <div class="rounded-lg border border-border/80 bg-muted/30 p-3.5 text-xs sm:text-sm text-muted-foreground">
-      <strong class="text-foreground">Note:</strong> The <code class="px-1.5 py-0.5 rounded bg-muted font-mono text-xs">@sealednotes/cli</code> package is not yet published to npm. Run it directly from source using the steps below.
+      <strong class="text-foreground">Note:</strong>
+      {' '}
+      The
+      <code class="px-1.5 py-0.5 rounded bg-muted font-mono text-xs">@sealednotes/cli</code>
+      {' '}
+      package is not yet published to npm. Run it directly from source using the steps below.
     </div>
 
     <Card class="sealed-surface border-border/80 rounded-xl p-5 space-y-2">
@@ -225,9 +315,21 @@ pnpm --filter @sealednotes/cli dev create --file doc.pdf "Confidential file"`}
         code={`pnpm --filter @sealednotes/cli dev create --deleteAfterReading --password "strongpass" --ttl 3600 "Secret message"`}
       />
       <ul class="text-xs sm:text-sm text-muted-foreground space-y-1 pt-1">
-        <li><code class="font-mono text-foreground">--deleteAfterReading</code> — self-destruct after one view</li>
-        <li><code class="font-mono text-foreground">--password &lt;password&gt;</code> — add password protection</li>
-        <li><code class="font-mono text-foreground">--ttl &lt;seconds&gt;</code> — expiration duration (600 to 2592000 seconds)</li>
+        <li>
+          <code class="font-mono text-foreground">--deleteAfterReading</code>
+          {' '}
+          — self-destruct after one view
+        </li>
+        <li>
+          <code class="font-mono text-foreground">--password &lt;password&gt;</code>
+          {' '}
+          — add password protection
+        </li>
+        <li>
+          <code class="font-mono text-foreground">--ttl &lt;seconds&gt;</code>
+          {' '}
+          — expiration duration (600 to 2592000 seconds)
+        </li>
       </ul>
     </Card>
 
@@ -262,7 +364,9 @@ const FaqSection: Component = () => (
       <Card class="sealed-surface border-border/80 rounded-xl p-5">
         <h2 class="font-semibold text-sm sm:text-base">Can Sealednotes read my messages?</h2>
         <p class="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-          No. Encryption and decryption happen exclusively in your browser. The decryption key stays in the URL hash fragment (<code class="font-mono text-xs">#...</code>), which is never sent to the server.
+          No. Encryption and decryption happen exclusively in your browser. The decryption key stays in the URL hash fragment (
+          <code class="font-mono text-xs">#...</code>
+          ), which is never sent to the server.
         </p>
       </Card>
 
@@ -276,14 +380,25 @@ const FaqSection: Component = () => (
       <Card class="sealed-surface border-border/80 rounded-xl p-5">
         <h2 class="font-semibold text-sm sm:text-base">Are deleted notes still stored anywhere?</h2>
         <p class="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-          No. Read-once notes are deleted immediately upon reveal, and expiring notes use Cloudflare KV native <code class="font-mono text-xs">expirationTtl</code> for automatic removal.
+          No. Read-once notes are deleted immediately upon reveal, and expiring notes use Cloudflare KV native
+          {' '}
+          <code class="font-mono text-xs">expirationTtl</code>
+          {' '}
+          for automatic removal.
         </p>
       </Card>
 
       <Card class="sealed-surface border-border/80 rounded-xl p-5">
         <h2 class="font-semibold text-sm sm:text-base">License</h2>
         <p class="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-          Sealednotes is dual-licensed under your choice of the <strong class="text-foreground">MIT License</strong> or the <strong class="text-foreground">Apache License, Version 2.0</strong>. Copyright © 2026 Shouvik Das.
+          Sealednotes is dual-licensed under your choice of the
+          {' '}
+          <strong class="text-foreground">MIT License</strong>
+          {' '}
+          or the
+          {' '}
+          <strong class="text-foreground">Apache License, Version 2.0</strong>
+          . Copyright © 2026 Shouvik Das.
         </p>
       </Card>
 
@@ -291,7 +406,9 @@ const FaqSection: Component = () => (
         <div>
           <h2 class="font-semibold text-base">Found a bug or need help?</h2>
           <p class="text-sm text-muted-foreground mt-1">
-            Email us directly at <strong class="text-foreground">sealednotesfunction@gmail.com</strong>
+            Email us directly at
+            {' '}
+            <strong class="text-foreground">sealednotesfunction@gmail.com</strong>
           </p>
         </div>
         <Button as="a" href="mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Bug%20Report" class="rounded-lg flex-shrink-0">
