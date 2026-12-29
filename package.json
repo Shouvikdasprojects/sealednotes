@@ -1,0 +1,33 @@
+{
+  "name": "@sealednotes/root",
+  "version": "0.0.1",
+  "description": "Send private and secure note",
+  "packageManager": "pnpm@12.15.0",
+  "license": "UNLICENSED",
+  "author": "Shouvik Das <shouvikdaswork@gmail.com> (https://shouvikdasportfolio.vercel.app/)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shouvikdasprojects/sealednotes"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "release": "bumpp --commit --tag --push --recursive",
+    "docker:build": "docker build -t sealednotes .",
+    "docker:run": "docker run -d -p 8788:8787 sealednotes"
+  },
+  "keywords": [
+    "note",
+    "secure",
+    "private",
+    "end-to-end",
+    "encryption",
+    "password",
+    "manager",
+    "expiration"
+  ],
+  "devDependencies": {
+    "bumpp": "^12.3.0"
+  }
+}

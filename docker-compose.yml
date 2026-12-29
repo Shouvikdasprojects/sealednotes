@@ -1,0 +1,12 @@
+services:
+  sealednotes:
+    image: shouvikdasprojects/sealednotes
+    ports:
+      - 8787:8787
+    volumes:
+      - sealednotes-data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  sealednotes-data:
+    driver: local

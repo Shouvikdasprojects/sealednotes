@@ -1,0 +1,14 @@
+{
+  "name": "@sealednotes/deploy-cloudflare",
+  "version": "0.0.1",
+  "description": "Deploy scripts for Cloudflare Pages",
+  "license": "UNLICENSED",
+  "author": "Shouvik Das <shouvikdaswork@gmail.com> (https://shouvikdasportfolio.vercel.app/)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shouvikdasprojects/sealednotes"
+  },
+  "scripts": {
+    "build": "./build.sh"
+  }
+}
