@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "description": "Send private and secure note",
   "packageManager": "pnpm@12.15.0",
-  "license": "UNLICENSED",
+  "license": "(MIT OR Apache-2.0)",
   "author": "Shouvik Das <shouvikdaswork@gmail.com> (https://shouvikdasportfolio.vercel.app/)",
   "repository": {
     "type": "git",

@@ -2,7 +2,7 @@
   "name": "@sealednotes/deploy-cloudflare",
   "version": "0.0.1",
   "description": "Deploy scripts for Cloudflare Pages",
-  "license": "UNLICENSED",
+  "license": "(MIT OR Apache-2.0)",
   "author": "Shouvik Das <shouvikdaswork@gmail.com> (https://shouvikdasportfolio.vercel.app/)",
   "repository": {
     "type": "git",
