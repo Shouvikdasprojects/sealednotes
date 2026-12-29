@@ -25,7 +25,6 @@
     "settings": {
       "documentation": "文件",
       "cli": "Sealednotes CLI",
-      "support": "支持 Sealednotes",
       "report-bug": "報告錯誤",
       "logout": "登出",
       "contribute-to-i18n": "貢獻國際化語言"

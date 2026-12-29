@@ -1,7 +1,7 @@
 import process from 'node:process';
 import { defineConfig } from 'vitepress';
 import { getPlausibleScripts } from './plausible';
-import { githubIcon, xIcon } from './theme/icons';
+import { githubIcon } from './theme/icons';
 
 const basePath = process.env.DOCS_BASE_PATH; // undefined for root /
 
@@ -26,7 +26,7 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'author', content: 'Sealednotes' }],
+    ['meta', { name: 'author', content: 'Shouvik Das' }],
     ['meta', { name: 'keywords', content: 'Sealednotes, notes, secure, private, encrypted, self-hosted' }],
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
@@ -44,8 +44,6 @@ export default defineConfig({
     ['meta', { name: 'og:locale', content: 'en_US' }],
 
     ['meta', { name: 'twitter:card', content: 'summary' }],
-    ['meta', { name: 'twitter:site', content: '@sealednotes' }],
-    ['meta', { name: 'twitter:creator', content: '@sealednotes' }],
     ['meta', { name: 'twitter:title', content: 'Sealednotes documentation' }],
     ['meta', { name: 'twitter:description', content: 'Send private and secure notes' }],
     ['meta', { name: 'twitter:image', content: createAbsoluteUrl('og-image.png') }],
@@ -66,6 +64,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'Sealednotes App', link: 'https://sealednotes.pages.dev' },
+      { text: 'Contact', link: 'mailto:sealednotesfunction@gmail.com' },
     ],
 
     sidebar: [
@@ -104,7 +103,7 @@ export default defineConfig({
     ],
 
     footer: {
-      copyright: 'Copyright © 2024-present Sealednotes',
+      copyright: 'Copyright © 2026-present Shouvik Das',
     },
 
     editLink: {
@@ -114,7 +113,6 @@ export default defineConfig({
 
     socialLinks: [
       { icon: { svg: githubIcon }, link: 'https://github.com/Shouvikdasprojects/sealednotes', ariaLabel: 'GitHub' },
-      { icon: { svg: xIcon }, link: 'https://x.com/sealednotes', ariaLabel: 'X' },
     ],
 
     search: {

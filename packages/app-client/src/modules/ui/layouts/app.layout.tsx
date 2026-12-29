@@ -177,14 +177,9 @@ export const Navbar: Component = () => {
                 {t('navbar.settings.cli')}
               </DropdownMenuItem>
 
-              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" target="_blank" href="https://github.com/Shouvikdasprojects/sealednotes/issues/new/choose" rel="noopener noreferrer">
+              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" href="mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Bug%20Report">
                 <div class="i-tabler-bug text-lg"></div>
                 {t('navbar.settings.report-bug')}
-              </DropdownMenuItem>
-
-              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" target="_blank" href="https://sealednotes.pages.dev" rel="noopener noreferrer">
-                <div class="i-tabler-pig-money text-lg"></div>
-                {t('navbar.settings.support')}
               </DropdownMenuItem>
 
               {config.isAuthenticationRequired && authStore.getIsAuthenticated() && (

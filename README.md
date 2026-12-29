@@ -46,7 +46,6 @@ A live instance is available at [sealednotes.pages.dev](https://sealednotes.page
 - **Responsive Design**: Works on all devices, from desktops to mobile phones.
 - **Self-Hostable**: Run your instance of Sealednotes for private note sharing.
 - **CLI**: A command-line interface for creating notes from the terminal.
-- **Very low environmental impact**: the app and the docs is rated A+ on websitecarbon.com (see [here](https://www.websitecarbon.com/website/sealednotes-cc/) and [here](https://www.websitecarbon.com/website/docs-sealednotes-cc/)).
 
 ## Self host
 
@@ -58,7 +57,7 @@ You can quickly run the application using Docker.
 docker run -d --name sealednotes --restart unless-stopped -p 8787:8787 shouvikdasprojects/sealednotes
 ```
 
-Docker images support AMD64 (`linux/amd64`) and ARM64 (`linux/arm64`). **v1.16.1 is the last release supporting ARMv7 (`linux/arm/v7`)**. See [supported architectures](https://sealednotes-docs.pages.dev/self-hosting/docker#supported-architectures) for details.
+Docker images support AMD64 (`linux/amd64`) and ARM64 (`linux/arm64`). See [supported architectures](https://sealednotes-docs.pages.dev/self-hosting/docker#supported-architectures) for details.
 
 ### To go further
 
@@ -93,19 +92,15 @@ This ensures that the note remains securely encrypted during transmission and st
 
 ## CLI
 
-The Sealednotes CLI allows you to create notes from the terminal. You can install it globally using npm, yarn, or pnpm.
+The Sealednotes CLI allows you to create and view notes from the terminal. For now, run it directly from source (npm publishing coming soon):
 
-### Installation
+### Running from source
 
 ```bash
-# with npm
-npm install -g @sealednotes/cli
-
-# with yarn
-yarn global add @sealednotes/cli
-
-# with pnpm
-pnpm add -g @sealednotes/cli
+git clone https://github.com/Shouvikdasprojects/sealednotes.git
+cd sealednotes
+pnpm install
+pnpm --filter @sealednotes/cli dev --help
 ```
 
 ### Create a note

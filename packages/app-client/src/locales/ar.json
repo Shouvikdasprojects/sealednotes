@@ -20,7 +20,6 @@
     "settings": {
       "documentation": "التوثيق",
       "cli": "مغلق CLI",
-      "support": "الدعم",
       "report-bug": "الإبلاغ عن خطأ",
       "logout": "الخروج",
       "contribute-to-i18n": "المساهمة في الترجمة"

@@ -25,7 +25,6 @@
     "settings": {
       "documentation": "Documentation",
       "cli": "Sealednotes CLI",
-      "support": "Support Sealednotes",
       "report-bug": "Report a bug",
       "logout": "Logout",
       "contribute-to-i18n": "Contribute to i18n"

@@ -20,7 +20,6 @@
     "settings": {
       "documentation": "Dokumentáció",
       "cli": "Sealednotes CLI",
-      "support": "Támogasd az Sealednotes-ot",
       "report-bug": "Hiba bejelentése",
       "logout": "Kijelentkezés",
       "contribute-to-i18n": "Közreműködés az i18n-ben"

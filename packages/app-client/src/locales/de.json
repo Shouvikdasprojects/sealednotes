@@ -20,7 +20,6 @@
     "settings": {
       "documentation": "Dokumentation",
       "cli": "Sealednotes CLI",
-      "support": "Sealednotes unterstützen",
       "report-bug": "Einen Fehler melden",
       "logout": "Abmelden",
       "contribute-to-i18n": "Zu i18n beitragen"

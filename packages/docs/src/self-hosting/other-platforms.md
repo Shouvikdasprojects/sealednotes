@@ -1,42 +1,20 @@
 # Deploy on other platforms
 
-## Railway
+Sealednotes works best on **Cloudflare Pages + KV** (zero-config serverless hosting on the free tier) or any **Node.js / Docker** host.
 
-To deploy Sealednotes on Railway, you can use the following button to create a new pre-configured instance:
+## Cloudflare Pages + KV (Recommended)
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/5gOoRm?referralCode=sealednotes)
+1. Create a Cloudflare KV namespace (e.g. `sealednotes-kv`).
+2. Connect your repository in **Workers & Pages → Create → Pages → Connect to Git**.
+3. Use these build settings:
+   - **Framework preset:** `None`
+   - **Build command:** `bash packages/deploy-cloudflare/build.sh`
+   - **Build output directory:** `packages/deploy-cloudflare/dist`
+4. Add environment variables:
+   - `STORAGE_DRIVER` = `cloudflare-kv`
+   - `NODE_VERSION` = `22`
+5. Under **Settings → Bindings**, add a KV namespace binding named `notes` pointing to your KV namespace, then redeploy.
 
-## Hostinger
+## Need Another Platform?
 
-Use the button below to deploy Sealednotes on Hostinger (affiliate link).
-
-[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250496&url_id=7204)
-
-## Umbrel
-
-To deploy Sealednotes on umbrelOS, open the App Store on your umbrelOS home server and search for Sealednotes.
-[App Store link](https://apps.umbrel.com/app/sealednotes)
-
-## Cloudron
-
-> [!INFO]
-> Not yet available. Please refer to the [GitHub issue](https://github.com/Shouvikdasprojects/sealednotes/issues/87) for updates about Cloudron support.
-
-## RunTipi
-
-> [!INFO]
-> Not yet available. Please refer to the [GitHub issue](https://github.com/Shouvikdasprojects/sealednotes/issues/88) for updates about RunTipi support.
-
-## Unraid
-
-> [!INFO]
-> Not yet available. Please refer to the [GitHub issue](https://github.com/Shouvikdasprojects/sealednotes/issues/89) for updates about Unraid support.
-
-## CasaOS
-
-> [!INFO]
-> Not yet available. Please refer to the [GitHub issue](https://github.com/Shouvikdasprojects/sealednotes/issues/261) for updates about CasaOS support.
-
-## Another platform?
-
-If you would like to see Sealednotes available on another platform, please open an issue on the [GitHub repository](https://github.com/Shouvikdasprojects/sealednotes/issues/new/choose) with the details of the platform you would like to see supported.
+If you would like to see a deployment guide for another platform, email [sealednotesfunction@gmail.com](mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Platform%20Request) or open an issue on the [GitHub repository](https://github.com/Shouvikdasprojects/sealednotes/issues/new/choose).

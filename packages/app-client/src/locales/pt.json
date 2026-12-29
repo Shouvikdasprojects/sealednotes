@@ -20,7 +20,6 @@
     "settings": {
       "documentation": "Documentação",
       "cli": "Sealednotes CLI",
-      "support": "Ajudar Sealednotes",
       "report-bug": "Reportar erro",
       "logout": "Terminar sessão",
       "contribute-to-i18n": "Contribuir para i18n"

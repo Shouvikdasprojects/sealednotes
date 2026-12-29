@@ -17,15 +17,9 @@ Sealednotes Docker images support the following architectures for both rootless 
 - AMD64 (`linux/amd64`)
 - ARM64 (`linux/arm64`)
 
-::: warning ARMv7 support discontinued
-**v1.16.1 is the last release supporting ARMv7 (`linux/arm/v7`).** Newer releases do not include ARMv7 images.
-
-On ARMv7, pin your image to `shouvikdasprojects/sealednotes:1.16.1` or `ghcr.io/shouvikdasprojects/sealednotes:1.16.1`. For rootless deployments, use the `1.16.1-rootless` tag instead. Do not use `latest` or `latest-rootless` on ARMv7. To use newer releases, migrate to a supported architecture.
-:::
-
 ## Rootless and Non-rootless Docker Images
 
-Starting from version `1.5.1`, Sealednotes provides both rootless and non-rootless Docker images. The rootless image, tagged as `latest-rootless` or `<version>-rootless` (e.g., `1.5.1-rootless`), allows you to run the container without requiring root privileges. This is useful in environments where running containers as root is discouraged for security reasons.
+Sealednotes provides both rootless and non-rootless Docker images. The rootless image, tagged as `latest-rootless` or `<version>-rootless`, allows you to run the container without requiring root privileges. This is useful in environments where running containers as root is discouraged for security reasons.
 
 The non-rootless image, tagged as `latest` or `<version>` (e.g., `1.5.1`), does not require binding the user in Docker commands and can be used in scenarios where root privileges are acceptable.
 

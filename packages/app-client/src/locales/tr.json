@@ -25,7 +25,6 @@
     "settings": {
       "documentation": "Dokümantasyon",
       "cli": "Sealednotes CLI",
-      "support": "Sealednotes’a destek olun",
       "report-bug": "Hata bildir",
       "logout": "Çıkış yap",
       "contribute-to-i18n": "i18n’ye katkıda bulunun"

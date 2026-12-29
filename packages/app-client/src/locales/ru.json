@@ -18,7 +18,6 @@
     "settings": {
       "documentation": "Документация",
       "cli": "Sealednotes CLI",
-      "support": "Поддержать Sealednotes",
       "report-bug": "Сообщить об ошибке",
       "logout": "Выйти",
       "contribute-to-i18n": "Внести свой вклад в i18n"
