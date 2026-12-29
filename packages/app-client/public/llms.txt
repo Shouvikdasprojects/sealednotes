@@ -1,0 +1,18 @@
+# Sealednotes
+
+> Send private, zero-knowledge, end-to-end encrypted notes and files with optional password protection, auto-expiration, and self-destruct after reading.
+
+Sealednotes is a free, open-source web application created by Shouvik Das. All notes and file attachments are encrypted locally inside the user's browser using AES-256-GCM with a key derived via PBKDF2 (SHA-256). The decryption key stays solely in the URL hash fragment (`#...`), which browsers never send to the server.
+
+## Links
+
+- [Live App](https://sealednotes.pages.dev/): Create and view encrypted notes in the browser
+- [Full LLM Reference](https://sealednotes.pages.dev/llms-full.txt): Detailed overview of features, encryption, deletion, and usage
+- [Documentation](https://sealednotes-docs.pages.dev/): User and integration docs
+- [GitHub Repository](https://github.com/Shouvikdasprojects/sealednotes): Source code (dual-licensed MIT or Apache-2.0)
+- [Author Portfolio](https://shouvikdasportfolio.vercel.app/): Shouvik Das
+
+## Contact
+
+- Bug reports & support: sealednotesfunction@gmail.com
+- Author: Shouvik Das (shouvikdaswork@gmail.com)

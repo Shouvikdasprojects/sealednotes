@@ -1,179 +1,113 @@
 <p align="center">
-<picture>
+  <picture>
     <source srcset="./.github/icon-dark.png" media="(prefers-color-scheme: light)">
     <source srcset="./.github/icon-light.png" media="(prefers-color-scheme: dark)">
-    <img src="./.github/icon-dark.png" alt="Header banner">
-</picture>
+    <img src="./.github/icon-dark.png" alt="Sealednotes logo" width="80" height="80">
+  </picture>
 </p>
 
-<h1 align="center">
-  Sealednotes - Send private and secure notes
-</h1>
+<h1 align="center">Sealednotes</h1>
 <p align="center">
-  Minimalistic web application designed for sending end-to-end encrypted notes and files.
+  <strong>Send private, zero-knowledge, end-to-end encrypted notes & files.</strong>
 </p>
 
 <p align="center">
-  <a href="https://sealednotes.pages.dev">Demo</a>
+  <a href="https://sealednotes.pages.dev">Live App</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://sealednotes-docs.pages.dev">Docs</a>
+  <a href="https://sealednotes-docs.pages.dev">Documentation</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://www.npmjs.com/package/@sealednotes/cli">CLI</a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://sealednotes-docs.pages.dev/self-hosting/docker">Self-hosting</a>
+  <a href="mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Bug%20Report">Report a Bug</a>
 </p>
 
-## Introduction
+<p align="center">
+  <a href="https://sealednotes.pages.dev">
+    <img src="./.github/sealednotes-mockup.png" alt="Sealednotes — Send private and secure notes">
+  </a>
+</p>
 
-**Sealednotes** is a minimalistic web application designed for sending private and secure notes.
+---
 
-All notes are end-to-end encrypted, ensuring that the server and storage have zero knowledge of the content. Users can set a password, define an expiration period (TTL), and choose to have the note self-destruct after being read.
+## What is Sealednotes?
 
-A live instance is available at [sealednotes.pages.dev](https://sealednotes.pages.dev).
+**Sealednotes** is a minimalist web app for sharing sensitive information — passwords, API keys, private messages, and confidential files — safely over a single link.
 
-[![Sealednotes](./.github/sealednotes-mockup.png)](https://sealednotes.pages.dev)
+Everything is encrypted **inside your browser before it leaves your device**. The server only stores unreadable ciphertext and never sees your note, your password, or your decryption key.
 
-## Features
+---
 
-- **End-to-End Encryption**: Your notes are encrypted on the client side, using AES-GCM with a 256-bit key derived using PBKDF2.
-- **File Attachments**: Share files securely with your notes.
-- **Zero Knowledge**: The server does not have access to the content of the notes or files.
-- **Configurable Security Options**: Set a password, expiration time, and choose self-destruction after the note is read.
-- **Minimalistic UI**: Simple and intuitive user interface for quick note sharing.
-- **i18n Support**: Available in multiple languages.
-- **Authentication**: Optional email/password authentication to create notes.
-- **Dark Mode**: A dark theme for late-night note sharing.
-- **Responsive Design**: Works on all devices, from desktops to mobile phones.
-- **Self-Hostable**: Run your instance of Sealednotes for private note sharing.
-- **CLI**: A command-line interface for creating notes from the terminal.
+## Key Features
 
-## Self host
+- **End-to-End Encryption (AES-256-GCM):** Keys are derived locally using **PBKDF2 (SHA-256)** in your browser.
+- **Zero-Knowledge Architecture:** The decryption key lives only in the URL hash fragment (`#...`), which browsers never send to the server.
+- **File Attachments:** Attach one or multiple confidential files (download individually or all together as a ZIP).
+- **Optional Password Protection:** Add an extra password layer (or generate a random one with a click).
+- **Auto-Expiring Notes:** Choose **1 hour**, **1 day**, **1 week**, or **1 month**.
+- **Delete After Reading:** Automatically destroy a note the moment it is opened.
+- **Instant QR Code Sharing:** Generate, scan, copy, or download (PNG/SVG) a QR code right in your browser — no third-party QR services.
+- **Dark & Light Mode + 16+ Languages:** Clean, responsive interface for desktop and mobile.
 
-### Try it with Docker
+---
 
-You can quickly run the application using Docker.
+## How to Use Sealednotes
 
-```bash
-docker run -d --name sealednotes --restart unless-stopped -p 8787:8787 shouvikdasprojects/sealednotes
-```
+### Sending a Note
 
-Docker images support AMD64 (`linux/amd64`) and ARM64 (`linux/arm64`). See [supported architectures](https://sealednotes-docs.pages.dev/self-hosting/docker#supported-architectures) for details.
+1. Open **[sealednotes.pages.dev](https://sealednotes.pages.dev)**.
+2. Type your secret note and/or click **Attach files** to add files.
+3. Choose your security settings:
+   - **Note password** *(optional)* — require a password in addition to the link.
+   - **Expiration delay** — pick `1 hour`, `1 day`, `1 week`, or `1 month`.
+   - **Delete after reading** — enable to make the note self-destruct after one view.
+4. Click **Create note**.
+5. Share the generated link (or scan/export the **QR code**).
 
-### To go further
+### Opening a Note
 
-Please refer to the [self-hosting documentation](https://sealednotes-docs.pages.dev/self-hosting/docker) for more information on how to configure and run the application.
-For example:
+1. Open the link you received in your browser.
+2. If **Delete after reading** is enabled, you will see a warning first — the note is **not** deleted until you click **"I understand, show me the note"**.
+3. If the note is password-protected, enter the password to unlock it.
+4. Your browser decrypts the note and files locally so only you can read them.
 
-- [Setup persistent storage](https://sealednotes-docs.pages.dev/self-hosting/docker#docker-with-volume-persistence)
-- [Use rootless image](https://sealednotes-docs.pages.dev/self-hosting/docker#rootless-and-non-rootless-docker-images)
-- [Use Docker Compose](https://sealednotes-docs.pages.dev/self-hosting/docker-compose)
+---
 
-### Configuration
+## How Messages Are Deleted
 
-You can refer to the [configuration documentation](https://sealednotes-docs.pages.dev/self-hosting/configuration) for more information on how to configure the application.
+Sealednotes guarantees expired and read-once notes are actually removed from storage:
 
-## How It Works
+1. **Delete After Reading (Self-Destruct):**
+   - As soon as the recipient confirms and fetches the note, the server immediately deletes the note and its metadata from storage (`Cloudflare KV`).
+   - Refreshing or revisiting the link afterwards returns **Note not found**.
+2. **Expiration Time (TTL):**
+   - Every note stores a native expiration TTL (`expirationTtl`) in Cloudflare KV, so Cloudflare automatically deletes the note when the timer runs out — **even if nobody ever opens the link**.
+   - As an extra safeguard, any attempt to open an expired note triggers an immediate delete before returning **Note not found**.
+3. **Permanent Removal:**
+   - Notes do **not** remain stored behind a 404 page; once deleted or expired, the encrypted payload is purged from the database.
 
-1. **Note Creation**: A user creates a note with some content and optionally sets a password.
-2. **Key Generation**: A **base key** is generated on the client side to ensure encryption, even if no password is set.
-3. **Master Key Derivation**: A **master key** is derived from the base key and the optional password using **PBKDF2 with SHA-256**.
-4. **Note Encryption**: The note is encrypted using the master key with **AES-GCM** encryption.
-5. **Sending to Server**: The encrypted note is sent to the server along with some metadata (ttl, is the note password-protected, should it self-destruct after reading).
-6. **Storage and ID Assignment**: The server stores the encrypted note and provides an **ID** for it.
-7. **Link Generation**: A **link** is generated that includes the note ID and the base key (included as a URL hash fragment to maximize security since hashes are not sent to the server).
-8. **Link Sharing**: The link is shared with the intended recipient.
-9. **Note Retrieval**: The recipient opens the link, and the app fetches the encrypted note and metadata from the server using the note ID.
-10. **Key Extraction**: The base key is extracted from the URL hash fragment.
-11. **Password Prompt (If Applicable)**: If the note is password-protected, the recipient is prompted to enter the password.
-12. **Master Key Derivation**: The master key is derived from the base key and the entered password using **PBKDF2 with SHA-256**.
-13. **Note Decryption**: The note is decrypted using the master key with **AES-GCM** and can now be read by the recipient.
+---
 
-This ensures that the note remains securely encrypted during transmission and storage, with decryption only possible by those with the correct link and (if applicable) password.
+## Report a Bug or Contact
 
-## CLI
+Facing an issue, bug, or have a suggestion? Send an email directly to:
 
-The Sealednotes CLI allows you to create and view notes from the terminal. For now, run it directly from source (npm publishing coming soon):
+- **Bug Reports & Support:** [sealednotesfunction@gmail.com](mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Bug%20Report)
 
-### Running from source
+---
 
-```bash
-git clone https://github.com/Shouvikdasprojects/sealednotes.git
-cd sealednotes
-pnpm install
-pnpm --filter @sealednotes/cli dev --help
-```
+## Author
 
-### Create a note
+**Shouvik Das**
 
-```bash
-# Basic usage
-sealednotes create "Hello, World!"
+- **Portfolio:** [shouvikdasportfolio.vercel.app](https://shouvikdasportfolio.vercel.app/)
+- **Email:** [shouvikdaswork@gmail.com](mailto:shouvikdaswork@gmail.com)
+- **GitHub:** [@Shouvikdasprojects](https://github.com/Shouvikdasprojects)
 
-# Using stdin
-cat file.txt | sealednotes create
+---
 
-# With full options
-sealednotes create --deleteAfterReading --password "password" --ttl 3600 "Hello, World!"
-```
+## License
 
-### View a note
+This project is dual-licensed under either of the following, at your option:
 
-```bash
-# The password will be prompted if the note is password-protected
-sealednotes view <note-url>
+- **[MIT License](./LICENSE-MIT)**
+- **[Apache License, Version 2.0](./LICENSE-APACHE)**
 
-# Or you can provide the password directly
-sealednotes view --password "password" <note-url>
-```
-
-### Configure the sealednotes instance to use
-
-```bash
-# By default, the CLI uses the public instance at sealednotes.pages.dev
-sealednotes config set instance-url https://sealednotes.pages.dev
-```
-
-## Project Structure
-
-This project is organized as a monorepo using `pnpm` workspaces. The structure is as follows:
-
-- **[packages/app-client](./packages/app-client/)**: Frontend application built with SolidJS.
-- **[packages/app-server](./packages/app-server/)**: Backend application using HonoJS.
-- **[packages/deploy-cloudflare](./packages/deploy-cloudflare/)**: Cloudflare Pages build scripts and configuration.
-- **[packages/lib](./packages/lib/)**: Core functionalities of Sealednotes.
-- **[packages/cli](./packages/cli/)**: Command-line interface for Sealednotes.
-
-## Contributing
-
-Contributions are welcome! Please refer to the [`CONTRIBUTING.md`](./CONTRIBUTING.md) file for guidelines on how to get started, report issues, and submit pull requests.
-You can find easy-to-pick-up tasks with the [`good first issue` label](https://github.com/Shouvikdasprojects/sealednotes/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-
-### Stack
-
-Sealednotes would not have been possible without the following open-source projects:
-
-- **Frontend**
-  - **[SolidJS](https://www.solidjs.com)**: A declarative JavaScript library for building user interfaces.
-  - **[Shadcn Solid](https://shadcn-solid.com/)**: UI components library for SolidJS based on Shadcn designs.
-  - **[UnoCSS](https://unocss.dev/)**: An instant on-demand atomic CSS engine.
-  - **[Tabler Icons](https://tablericons.com/)**: A set of open-source icons.
-  - And other dependencies listed in the **[client package.json](./packages/app-client/package.json)**
-- **Backend**
-  - **[HonoJS](https://hono.dev/)**: A small, fast, and lightweight web framework for building APIs.
-  - **[Unstorage](https://unstorage.unjs.io/)**: An unified key-value storage API.
-  - **[Zod](https://github.com/colinhacks/zod)**: A TypeScript-first schema declaration and validation library.
-  - And other dependencies listed in the **[server package.json](./packages/app-server/package.json)**
-
-### Hosting
-
-The [live instance](https://sealednotes.pages.dev) of Sealednotes is hosted on [Cloudflare Pages](https://pages.cloudflare.com/) using [Cloudflare KV](https://developers.cloudflare.com/kv/) for storage.
-
-### Inspiration
-
-- **[PrivateBin](https://github.com/PrivateBin/PrivateBin)**: A minimalist, open-source online pastebin where the server has zero knowledge of pasted data.
-- **[Bitwarden Send](https://bitwarden.com/products/send/)**: A secure and ephemeral way to share sensitive information.
-- The **[shadcn playground example](https://ui.shadcn.com/examples/playground)** for the ui
-
-## Contact Information
-
-Please use the issue tracker on GitHub for any questions or feedback.
+Copyright © 2026 Shouvik Das.

@@ -16,7 +16,7 @@ import { SwitchControl, SwitchLabel, SwitchThumb, Switch as SwitchUiComponent } 
 import { Tabs, TabsIndicator, TabsList, TabsTrigger } from '@/modules/ui/components/tabs';
 import { TextArea } from '@/modules/ui/components/textarea';
 import { TextField, TextFieldLabel, TextFieldRoot } from '@/modules/ui/components/textfield';
-import { safely } from '@corentinth/chisels';
+import { formatBytes, safely } from '@corentinth/chisels';
 import { useNavigate } from '@solidjs/router';
 import { type Component, createSignal, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
 import { renderSVG as renderQrCodeSvg } from 'uqr';
@@ -47,21 +47,21 @@ const QrCodeCard: Component<{ noteUrl: string }> = (props) => {
   };
 
   return (
-    <Card class="max-w-500px mx-auto mt-6">
-      <CardHeader>
-        <div class="flex items-center gap-4 flex-col-reverse sm:flex-row sm:items-stretch">
-          <div class="w-full max-w-200px">
-            <div innerHTML={renderQrCodeSvg(getNoteUrl(), { blackColor: 'white', whiteColor: 'transparent' })} class="dark:block light:hidden" />
-            <div innerHTML={renderQrCodeSvg(getNoteUrl(), { blackColor: 'black', whiteColor: 'transparent' })} class="light:block dark:hidden" />
+    <Card class="max-w-520px w-full mx-auto mt-6 sealed-surface border-border/80 rounded-xl shadow-sm">
+      <CardHeader class="p-5">
+        <div class="flex items-center gap-5 flex-col-reverse sm:flex-row sm:items-stretch">
+          <div class="w-full max-w-170px p-2 rounded-lg border border-border/70 bg-background/60 flex items-center justify-center flex-shrink-0">
+            <div innerHTML={renderQrCodeSvg(getNoteUrl(), { blackColor: 'white', whiteColor: 'transparent' })} class="dark:block light:hidden w-full" />
+            <div innerHTML={renderQrCodeSvg(getNoteUrl(), { blackColor: 'black', whiteColor: 'transparent' })} class="light:block dark:hidden w-full" />
           </div>
 
-          <div class="flex flex-col gap-2 justify-between">
+          <div class="flex flex-col gap-3 justify-between text-center sm:text-left">
             <div>
-              <div class="text-sm font-semibold">
+              <div class="text-sm font-semibold text-foreground">
                 {t('create.qr-code.title')}
               </div>
 
-              <div class="text-muted-foreground">
+              <div class="text-muted-foreground text-xs sm:text-sm mt-1 leading-relaxed">
                 {t('create.qr-code.description')}
               </div>
             </div>
@@ -232,170 +232,208 @@ export const CreateNotePage: Component = () => {
   };
 
   return (
-    <div class="mx-auto max-w-1200px px-6 mt-6 flex gap-4 flex-col sm:flex-row">
+    <div class="mx-auto max-w-1200px px-4 sm:px-6 pt-6 sm:pt-8">
       <Switch>
         <Match when={!getIsNoteCreated()}>
-          <TextFieldRoot class="w-full ">
-            <TextArea
-              placeholder={t('create.settings.placeholder')}
-              class="flex-1 p-4 min-h-300px sm:min-h-700px"
-              value={getContent()}
-              onInput={e => updateContent(e.currentTarget.value)}
-              data-test-id="note-content"
-            />
-          </TextFieldRoot>
+          <div class="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                Create an encrypted note
+              </h1>
+              <p class="text-muted-foreground text-xs sm:text-sm mt-1">
+                Encrypted in your browser before upload. The decryption key stays in the URL hash fragment.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-muted-foreground">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-2.5 py-1">
+                <span class="i-tabler-lock text-emerald-600 dark:text-emerald-400"></span>
+                AES-256-GCM
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-2.5 py-1">
+                <span class="i-tabler-eye-off text-emerald-600 dark:text-emerald-400"></span>
+                Zero-knowledge
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-2.5 py-1">
+                <span class="i-tabler-clock text-emerald-600 dark:text-emerald-400"></span>
+                Auto-expiring
+              </span>
+            </div>
+          </div>
 
-          <div class="w-full sm:w-320px flex flex-col gap-4 flex-shrink-0">
-            <TextFieldRoot class="w-full">
-              <TextFieldLabel>
-                {t('create.settings.password.label')}
-              </TextFieldLabel>
-              <NotePasswordField getPassword={getPassword} setPassword={setPassword} dataTestId="note-password" />
-            </TextFieldRoot>
+          <div class="flex gap-5 flex-col lg:flex-row items-stretch">
+            <Card class="flex-1 sealed-surface border-border/80 rounded-xl shadow-sm flex flex-col overflow-hidden focus-within:border-foreground/30 transition-colors">
+              <div class="flex items-center justify-between px-4 py-2.5 border-b border-border/60 bg-muted/30">
+                <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <span class="i-tabler-file-text text-sm"></span>
+                  <span>Secret note</span>
+                </div>
+                <span class="text-[11px] font-mono text-muted-foreground/80">
+                  {getContent().length}
+                  {' '}
+                  chars
+                </span>
+              </div>
+              <TextFieldRoot class="w-full flex-1 flex flex-col">
+                <TextArea
+                  placeholder={t('create.settings.placeholder')}
+                  class="flex-1 p-5 min-h-300px sm:min-h-520px border-0 rounded-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 resize-y text-sm leading-relaxed font-mono"
+                  value={getContent()}
+                  onInput={e => updateContent(e.currentTarget.value)}
+                  data-test-id="note-content"
+                />
+              </TextFieldRoot>
+            </Card>
 
-            <TextFieldRoot class="w-full">
-              <TextFieldLabel>
-                {t('create.settings.expiration')}
-              </TextFieldLabel>
+            <Card class="w-full lg:w-360px sealed-surface border-border/80 rounded-xl shadow-sm p-5 flex flex-col gap-5 flex-shrink-0 h-fit">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60 pb-3">
+                <span class="i-tabler-shield-cog text-sm"></span>
+                <span>Security options</span>
+              </div>
 
-              {config.isSettingNoExpirationAllowed && (
-                <SwitchUiComponent class="flex items-center space-x-2 pb-1" checked={getHasNoExpiration()} onChange={setHasNoExpiration}>
-                  <SwitchControl data-test-id="no-expiration">
-                    <SwitchThumb />
-                  </SwitchControl>
-                  <SwitchLabel class="text-sm text-muted-foreground">
-                    {t('create.settings.no-expiration')}
-                  </SwitchLabel>
-                </SwitchUiComponent>
-              )}
-
-              <Tabs
-                value={getTtlInSeconds().toString()}
-                onChange={(value: string) => setTtlInSeconds(Number(value))}
-                disabled={getHasNoExpiration()}
-              >
-                <TabsList>
-                  <TabsIndicator />
-                  <TabsTrigger value="3600">{t('create.settings.delays.1h')}</TabsTrigger>
-                  <TabsTrigger value="86400">{t('create.settings.delays.1d')}</TabsTrigger>
-                  <TabsTrigger value="604800">{t('create.settings.delays.1w')}</TabsTrigger>
-                  <TabsTrigger value="2592000">{t('create.settings.delays.1m')}</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </TextFieldRoot>
-            {/*
-            {config.isAuthenticationRequired && (
               <TextFieldRoot class="w-full">
-                <TextFieldLabel>
-                  Note visibility
+                <TextFieldLabel class="text-xs font-medium text-foreground/90 mb-1.5 block">
+                  {t('create.settings.password.label')}
                 </TextFieldLabel>
+                <NotePasswordField getPassword={getPassword} setPassword={setPassword} dataTestId="note-password" />
+              </TextFieldRoot>
+
+              <TextFieldRoot class="w-full">
+                <TextFieldLabel class="text-xs font-medium text-foreground/90 mb-1.5 block">
+                  {t('create.settings.expiration')}
+                </TextFieldLabel>
+
+                {config.isSettingNoExpirationAllowed && (
+                  <SwitchUiComponent class="flex items-center space-x-2 pb-2" checked={getHasNoExpiration()} onChange={setHasNoExpiration}>
+                    <SwitchControl data-test-id="no-expiration">
+                      <SwitchThumb />
+                    </SwitchControl>
+                    <SwitchLabel class="text-xs text-muted-foreground">
+                      {t('create.settings.no-expiration')}
+                    </SwitchLabel>
+                  </SwitchUiComponent>
+                )}
+
                 <Tabs
-                  value={getIsPublic() ? 'true' : 'false'}
-                  onChange={(value: string) => setIsPublic(value === 'true')}
+                  value={getTtlInSeconds().toString()}
+                  onChange={(value: string) => setTtlInSeconds(Number(value))}
+                  disabled={getHasNoExpiration()}
                 >
-                  <TabsList>
+                  <TabsList class="w-full flex">
                     <TabsIndicator />
-                    <TabsTrigger value="true">Public</TabsTrigger>
-                    <TabsTrigger value="false">Private</TabsTrigger>
+                    <TabsTrigger value="3600" class="flex-1 whitespace-nowrap px-2 text-xs">{t('create.settings.delays.1h')}</TabsTrigger>
+                    <TabsTrigger value="86400" class="flex-1 whitespace-nowrap px-2 text-xs">{t('create.settings.delays.1d')}</TabsTrigger>
+                    <TabsTrigger value="604800" class="flex-1 whitespace-nowrap px-2 text-xs">{t('create.settings.delays.1w')}</TabsTrigger>
+                    <TabsTrigger value="2592000" class="flex-1 whitespace-nowrap px-2 text-xs">{t('create.settings.delays.1m')}</TabsTrigger>
                   </TabsList>
                 </Tabs>
               </TextFieldRoot>
-            )} */}
 
-            <TextFieldRoot class="w-full">
-              <TextFieldLabel>
-                {t('create.settings.delete-after-reading.label')}
-              </TextFieldLabel>
-              <SwitchUiComponent class="flex items-center space-x-2" checked={getDeleteAfterReading()} onChange={setDeleteAfterReading}>
-                <SwitchControl data-test-id="delete-after-reading">
-                  <SwitchThumb />
-                </SwitchControl>
-                <SwitchLabel class="text-sm text-muted-foreground">
-                  {t('create.settings.delete-after-reading.description')}
-                </SwitchLabel>
-              </SwitchUiComponent>
-            </TextFieldRoot>
+              <div class="rounded-lg border border-border/70 bg-muted/25 p-3">
+                <TextFieldRoot class="w-full">
+                  <TextFieldLabel class="text-xs font-medium text-foreground/90 mb-1.5 block">
+                    {t('create.settings.delete-after-reading.label')}
+                  </TextFieldLabel>
+                  <SwitchUiComponent class="flex items-center space-x-2.5" checked={getDeleteAfterReading()} onChange={setDeleteAfterReading}>
+                    <SwitchControl data-test-id="delete-after-reading">
+                      <SwitchThumb />
+                    </SwitchControl>
+                    <SwitchLabel class="text-xs text-muted-foreground leading-snug">
+                      {t('create.settings.delete-after-reading.description')}
+                    </SwitchLabel>
+                  </SwitchUiComponent>
+                </TextFieldRoot>
+              </div>
 
-            <div>
-              <FileUploaderButton variant="secondary" class="mt-2 w-full" multiple onFilesUpload={({ files }) => updateUploadedFiles(files)}>
-                <div class="i-tabler-upload mr-2 text-lg text-muted-foreground"></div>
-                {t('create.settings.attach-files')}
-              </FileUploaderButton>
+              <div class="flex flex-col gap-2.5 pt-1">
+                <FileUploaderButton variant="secondary" class="w-full rounded-lg border border-dashed border-border hover:border-foreground/30 transition-colors" multiple onFilesUpload={({ files }) => updateUploadedFiles(files)}>
+                  <div class="i-tabler-paperclip mr-2 text-base"></div>
+                  {t('create.settings.attach-files')}
+                </FileUploaderButton>
 
-              <Button class="mt-2 w-full" onClick={createNote} disabled={getIsNoteCreating()} data-test-id="create-note">
-                <div class={cn('mr-2 text-lg text-muted-foreground', getIsNoteCreating() ? 'i-tabler-loader-2 animate-spin' : 'i-tabler-plus')}></div>
-                {getIsNoteCreating() ? t('create.settings.creating') : t('create.settings.create')}
-              </Button>
-            </div>
+                <Button class="w-full rounded-lg font-medium h-10 shadow-sm" onClick={createNote} disabled={getIsNoteCreating()} data-test-id="create-note">
+                  <div class={cn('mr-2 text-base', getIsNoteCreating() ? 'i-tabler-loader-2 animate-spin' : 'i-tabler-lock')}></div>
+                  {getIsNoteCreating() ? t('create.settings.creating') : t('create.settings.create')}
+                </Button>
+              </div>
 
-            <div class="flex flex-col gap-1">
-              {getUploadedFiles().map(file => (
-                <div class="flex items-center gap-2">
-                  <div class={cn('text-lg text-muted-foreground flex-shrink-0', getFileIcon({ file }))} />
-                  <div class="truncate" title={file.name}>
-                    {file.name}
-                  </div>
+              <Show when={getUploadedFiles().length > 0}>
+                <div class="flex flex-col gap-1.5 pt-1 border-t border-border/60">
+                  {getUploadedFiles().map(file => (
+                    <div class="flex items-center gap-2 rounded-lg border border-border/70 bg-muted/25 px-2.5 py-1.5">
+                      <div class={cn('text-base text-muted-foreground flex-shrink-0', getFileIcon({ file }))} />
+                      <div class="min-w-0 flex-1">
+                        <div class="truncate text-xs font-medium" title={file.name}>
+                          {file.name}
+                        </div>
+                        <div class="text-[10px] text-muted-foreground">
+                          {formatBytes({ bytes: file.size })}
+                        </div>
+                      </div>
 
-                  <Button class="size-9 ml-auto" variant="ghost" onClick={() => setUploadedFiles(prevFiles => prevFiles.filter(f => f !== file))}>
-                    <div class="i-tabler-x text-lg text-muted-foreground cursor-pointer flex-shrink-0"></div>
-                  </Button>
+                      <Button class="size-7 p-0 flex-shrink-0" variant="ghost" onClick={() => setUploadedFiles(prevFiles => prevFiles.filter(f => f !== file))}>
+                        <div class="i-tabler-x text-sm text-muted-foreground"></div>
+                      </Button>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </Show>
 
-            <Show when={getError()}>
-              {error => (
-                <Alert variant="destructive">
-                  <AlertDescription>
-                    {error().message}
-                  </AlertDescription>
-                </Alert>
-              )}
-            </Show>
-
+              <Show when={getError()}>
+                {error => (
+                  <Alert variant="destructive" class="rounded-lg">
+                    <AlertDescription class="text-xs">
+                      {error().message}
+                    </AlertDescription>
+                  </Alert>
+                )}
+              </Show>
+            </Card>
           </div>
 
         </Match>
 
         <Match when={getIsNoteCreated()}>
-          <div class="flex flex-col justify-center items-center gap-2 w-full mt-12  mx-auto">
-            <div class="i-tabler-circle-check text-primary text-5xl"></div>
-            <div class="text-xl font-semibold">
+          <div class="flex flex-col justify-center items-center gap-3 w-full mt-10 sm:mt-14 pt-4 mx-auto max-w-720px">
+            <div class="size-14 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center shadow-sm">
+              <div class="i-tabler-shield-check text-emerald-600 dark:text-emerald-400 text-3xl"></div>
+            </div>
+
+            <div class="text-xl sm:text-2xl font-semibold tracking-tight text-center">
               {t('create.success.title')}
             </div>
 
-            <div class="text-muted-foreground text-center max-w-400px">
+            <div class="text-muted-foreground text-center text-sm max-w-460px leading-relaxed">
               {
                 [
                   t('create.success.description'),
                   getDeleteAfterReading() && t('create.success.with-deletion'),
                 ].filter(Boolean).join(' ')
               }
-
             </div>
 
-            <TextFieldRoot class="w-full max-w-800px mt-4">
-              <TextField value={getNoteUrl()} readonly class="w-full text-center" data-test-id="note-url" />
-            </TextFieldRoot>
+            <Card class="w-full sealed-surface border-border/80 rounded-xl shadow-sm p-3 mt-3">
+              <TextFieldRoot class="w-full">
+                <TextField value={getNoteUrl()} readonly class="w-full text-center font-mono text-xs sm:text-sm bg-muted/30 rounded-lg" data-test-id="note-url" />
+              </TextFieldRoot>
 
-            <div class="flex items-center gap-2 w-full mx-auto mt-2 justify-center flex-col sm:flex-row">
+              <div class="flex items-center gap-2 w-full mx-auto mt-3 justify-center flex-col sm:flex-row">
+                <CopyButton
+                  variant="default"
+                  class="flex-shrink-0 w-full sm:w-auto rounded-lg"
+                  autofocus
+                  text={getNoteUrl()}
+                  label={t('create.success.copy-link')}
+                  copiedLabel={t('create.success.copy-success')}
+                />
 
-              <CopyButton
-                variant="secondary"
-                class="flex-shrink-0 w-full sm:w-auto"
-                autofocus
-                text={getNoteUrl()}
-                label={t('create.success.copy-link')}
-                copiedLabel={t('create.success.copy-success')}
-              />
-
-              <Show when={getIsShareApiSupported()}>
-                <Button variant="secondary" class="flex-shrink-0 w-full sm:w-auto" onClick={shareNote}>
-                  <div class="i-tabler-share mr-2 text-lg"></div>
-                  {t('create.share.button')}
-                </Button>
-              </Show>
-            </div>
+                <Show when={getIsShareApiSupported()}>
+                  <Button variant="secondary" class="flex-shrink-0 w-full sm:w-auto rounded-lg" onClick={shareNote}>
+                    <div class="i-tabler-share mr-2 text-base"></div>
+                    {t('create.share.button')}
+                  </Button>
+                </Show>
+              </div>
+            </Card>
 
             <QrCodeCard noteUrl={getNoteUrl()} />
           </div>

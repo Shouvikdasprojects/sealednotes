@@ -69,6 +69,21 @@ const LanguageSwitcher: Component = () => {
   );
 };
 
+export const SealednotesLogo: Component<{ class?: string }> = props => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    fill="none"
+    class={cn('size-6 flex-shrink-0', props.class)}
+    aria-hidden="true"
+  >
+    <rect x="6" y="14" width="52" height="36" rx="8" stroke="currentColor" stroke-width="4.5" />
+    <path d="M9 19L32 34L55 19" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="32" cy="34" r="7" fill="currentColor" />
+    <rect x="30.25" y="31.5" width="3.5" height="5" rx="1.2" fill="hsl(var(--background))" />
+  </svg>
+);
+
 export const Navbar: Component = () => {
   const themeStore = useThemeStore();
   const { triggerResetNoteForm } = useNoteContext();
@@ -86,23 +101,35 @@ export const Navbar: Component = () => {
   const getShouldShowNewNoteButton = () => config.isAuthenticationRequired ? authStore.getIsAuthenticated() : true;
 
   return (
-    <div class="border-b border-border bg-surface">
-      <div class="flex items-center justify-between px-6 py-3 mx-auto max-w-1200px">
-        <div class="flex items-baseline gap-4">
-          <Button variant="link" class="text-lg font-semibold border-b border-transparent hover:(no-underline !border-border) h-auto py-0 px-1 ml--1 rounded-none !transition-border-color-250" onClick={newNoteClicked}>
-            {t('app.title')}
-          </Button>
+    <header class="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-md">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3 mx-auto max-w-1200px">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            class="flex items-center gap-2.5 text-foreground hover:opacity-85 transition cursor-pointer bg-transparent border-0 p-0"
+            onClick={newNoteClicked}
+          >
+            <SealednotesLogo class="size-6" />
+            <span class="text-base sm:text-lg font-semibold tracking-tight">
+              {t('app.title')}
+            </span>
+          </button>
 
-          <span class="text-muted-foreground hidden sm:block">
+          <span class="hidden sm:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            <span class="i-tabler-shield-lock text-xs"></span>
+            E2EE
+          </span>
+
+          <span class="text-muted-foreground text-sm hidden md:block border-l border-border pl-3">
             {t('app.description')}
           </span>
         </div>
 
-        <div class="flex gap-2 items-center">
+        <div class="flex gap-1.5 sm:gap-2 items-center">
 
           {getShouldShowNewNoteButton() && (
-            <Button variant="secondary" onClick={newNoteClicked}>
-              <div class="i-tabler-plus mr-1 text-muted-foreground"></div>
+            <Button variant="secondary" class="rounded-lg font-medium" onClick={newNoteClicked}>
+              <div class="i-tabler-plus mr-1 text-base"></div>
               {t('navbar.new-note')}
             </Button>
           )}
@@ -197,7 +224,7 @@ export const Navbar: Component = () => {
           </DropdownMenu>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
@@ -205,30 +232,31 @@ export const Footer: Component = () => {
   const { t } = useI18n();
 
   return (
-    <div class="bg-surface border-t border-border py-6 px-6 text-center text-muted-foreground flex flex-col sm:flex-row items-center justify-center gap-1">
-      <div>
-        {t('footer.crafted-by')}
-        {' '}
-        <Button variant="link" as="a" href="https://shouvikdasportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="p-0 text-muted-foreground underline hover:text-primary transition font-normal h-auto">Shouvik Das</Button>
-        .
-      </div>
-      <div>
-        {t('footer.source-code')}
-        {' '}
-        <Button variant="link" as="a" href="https://github.com/Shouvikdasprojects/sealednotes" target="_blank" class="p-0 text-muted-foreground underline hover:text-primary transition font-normal h-auto">{t('footer.github')}</Button>
-        .
-      </div>
+    <footer class="border-t border-border/80 bg-background/80 backdrop-blur-sm py-5 px-6 text-center text-xs sm:text-sm text-muted-foreground">
+      <div class="mx-auto max-w-1200px flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5">
+        <div class="flex items-center gap-1">
+          <span>{t('footer.crafted-by')}</span>
+          <Button variant="link" as="a" href="https://shouvikdasportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="p-0 text-foreground/85 hover:text-foreground underline decoration-border hover:decoration-foreground transition font-medium h-auto text-xs sm:text-sm">Shouvik Das</Button>
+        </div>
 
-      <div>
-        {t('footer.version')}
-        {' '}
-        <Button variant="link" as="a" href={`https://github.com/Shouvikdasprojects/sealednotes/tree/v${buildTimeConfig.sealednotesVersion}`} target="_blank" class="p-0 text-muted-foreground underline hover:text-primary transition font-normal h-auto">
-          v
-          {buildTimeConfig.sealednotesVersion}
-        </Button>
+        <span class="hidden sm:inline text-border">•</span>
 
+        <div class="flex items-center gap-1">
+          <span>{t('footer.source-code')}</span>
+          <Button variant="link" as="a" href="https://github.com/Shouvikdasprojects/sealednotes" target="_blank" rel="noopener noreferrer" class="p-0 text-foreground/85 hover:text-foreground underline decoration-border hover:decoration-foreground transition font-medium h-auto text-xs sm:text-sm">{t('footer.github')}</Button>
+        </div>
+
+        <span class="hidden sm:inline text-border">•</span>
+
+        <div class="flex items-center gap-1">
+          <span>{t('footer.version')}</span>
+          <Button variant="link" as="a" href={`https://github.com/Shouvikdasprojects/sealednotes/tree/v${buildTimeConfig.sealednotesVersion}`} target="_blank" rel="noopener noreferrer" class="p-0 text-foreground/85 hover:text-foreground underline decoration-border hover:decoration-foreground transition font-mono font-medium h-auto text-xs">
+            v
+            {buildTimeConfig.sealednotesVersion}
+          </Button>
+        </div>
       </div>
-    </div>
+    </footer>
   );
 };
 
@@ -240,7 +268,7 @@ export const AppLayout: ParentComponent = (props) => {
   const { t } = useI18n();
 
   return (
-    <div class="flex flex-col h-screen min-h-0">
+    <div class="flex flex-col min-h-screen sealed-grid-bg">
       <Show when={!getIsSecureContext()}>
         <div class="bg-warning px-6 py-2 text-center gap-2 justify-center bg-op-20 text-warning text-pretty">
           <div class="i-tabler-alert-triangle text-base hidden lg:inline-block vertical-mid mr-2"></div>
@@ -254,7 +282,7 @@ export const AppLayout: ParentComponent = (props) => {
 
       <Navbar />
 
-      <div class="flex-1 pb-20 ">{props.children}</div>
+      <main class="flex-1 pb-16">{props.children}</main>
 
       <Footer />
 

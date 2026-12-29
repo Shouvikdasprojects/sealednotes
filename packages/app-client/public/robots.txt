@@ -1,4 +1,57 @@
+# Sealednotes robots.txt
+# Allow search engines and AI crawlers to index the homepage and public metadata only.
+# Private note URLs are disallowed to protect user privacy.
+
 User-agent: *
-Disallow: /
 Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Allow: /og-image.png
+Allow: /humans.txt
+Allow: /site.webmanifest
+Disallow: /
+
+User-agent: GPTBot
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /$
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+Sitemap: https://sealednotes.pages.dev/sitemap.xml

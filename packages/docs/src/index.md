@@ -19,10 +19,8 @@ The name **Sealednotes** is inspired by the idea of keeping your notes safe and 
 - **Authentication**: Optional email/password authentication to create notes.
 - **Dark Mode**: Enjoy a dark theme for comfortable usage, especially in low-light environments.
 - **Responsive Design**: The application works seamlessly on all devices, from desktops to mobile phones.
-- **Self-Hostable**: Deploy and run your own instance of Sealednotes.
-- **Self-Hostable**: Run your instance of Sealednotes to maintain complete control over your note-sharing environment.
+- **Self-Hostable**: Deploy and run your own instance of Sealednotes to maintain complete control over your note-sharing environment.
 - **CLI**: A command-line interface is available for creating and managing notes directly from your terminal.
-- **Very low environmental impact**: the app and the docs is rated A+ on websitecarbon.com (see [here](https://www.websitecarbon.com/website/sealednotes-cc/) and [here](https://www.websitecarbon.com/website/docs-sealednotes-cc/)).
 
 ## Why Sealednotes?
 

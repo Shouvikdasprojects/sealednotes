@@ -56,7 +56,6 @@ You can use this banner to promote Sealednotes on social media platforms.
 - **Self-Hostable**: Deploy and run your own instance of Sealednotes.
 - **Self-Hostable**: Run your instance of Sealednotes for private note sharing.
 - **CLI**: A command-line interface for creating notes from the terminal.
-- **Very low environmental impact**: the app and the docs is rated A+ on websitecarbon.com (see [here](https://www.websitecarbon.com/website/sealednotes-cc/) and [here](https://www.websitecarbon.com/website/docs-sealednotes-cc/)).
 
 ## Media Contact
 

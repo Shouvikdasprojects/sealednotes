@@ -25,10 +25,13 @@ const RequestPasswordForm: Component<{ onPasswordEntered: (args: { password: str
   }
 
   return (
-    <div class="sm:mt-6 p-6">
-      <Card class="w-full max-w-sm mx-auto">
-        <CardHeader>
-          <CardDescription>
+    <div class="sm:mt-12 p-6">
+      <Card class="w-full max-w-sm mx-auto sealed-surface border-border/80 rounded-xl shadow-sm">
+        <CardHeader class="pb-3">
+          <div class="size-10 rounded-xl border border-border/80 bg-muted/40 flex items-center justify-center mb-2">
+            <div class="i-tabler-lock text-xl text-foreground"></div>
+          </div>
+          <CardDescription class="text-sm leading-relaxed">
             {t('view.request-password.description')}
           </CardDescription>
         </CardHeader>
@@ -271,34 +274,41 @@ export const ViewNotePage: Component = () => {
 
         <Match when={getError()}>
           {error => (
-            <div class="mx-auto max-w-300px text-center mt-6 flex flex-col justify-center items-center">
-              <div class="i-tabler-alert-triangle text-4xl text-muted-foreground op-60"></div>
-              <div class="text-lg font-bold mt-2">
-                {error().title}
-              </div>
-              <div class="mt-2 mb-4 text-muted-foreground text-pretty">
-                {error().description}
-              </div>
+            <div class="mx-auto max-w-sm text-center mt-14 px-6">
+              <Card class="sealed-surface border-border/80 rounded-xl shadow-sm p-6 flex flex-col justify-center items-center">
+                <div class="size-12 rounded-2xl border border-border/80 bg-muted/40 flex items-center justify-center">
+                  <div class="i-tabler-alert-triangle text-2xl text-muted-foreground"></div>
+                </div>
+                <div class="text-lg font-semibold mt-4">
+                  {error().title}
+                </div>
+                <div class="mt-1.5 mb-4 text-sm text-muted-foreground text-pretty leading-relaxed">
+                  {error().description}
+                </div>
 
-              {error().action}
+                {error().action}
+              </Card>
             </div>
           )}
         </Match>
 
         <Match when={getShowWarnForNoteDeletion()}>
-          <div class="sm:mt-6 p-6">
-            <Card class="w-full max-w-sm mx-auto">
+          <div class="sm:mt-12 p-6">
+            <Card class="w-full max-w-sm mx-auto sealed-surface border-warning/40 rounded-xl shadow-sm">
               <CardHeader>
+                <div class="size-10 rounded-xl border border-warning/30 bg-warning/10 flex items-center justify-center mb-2">
+                  <div class="i-tabler-flame text-xl text-warning"></div>
+                </div>
                 <CardTitle class="text-base font-semibold">
                   {t('view.warn-for-note-deletion.title')}
                 </CardTitle>
-                <CardDescription>
+                <CardDescription class="text-sm leading-relaxed">
                   {t('view.warn-for-note-deletion.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div class="flex gap-4">
-                  <Button onClick={acceptWarnForNoteDeletion} class="w-full" data-test-id="note-deletion-accept">
+                  <Button onClick={acceptWarnForNoteDeletion} class="w-full rounded-lg" data-test-id="note-deletion-accept">
                     {t('view.warn-for-note-deletion.confirm')}
                     <div class="i-tabler-arrow-right ml-2 text-lg"></div>
                   </Button>
@@ -314,19 +324,19 @@ export const ViewNotePage: Component = () => {
 
         <Match when={getDecryptedNote() || fileAssets().length > 0}>
 
-          <div class="mx-auto max-w-1200px px-6 mt-6 flex gap-4 md:flex-row-reverse flex-col justify-center min-w-0">
+          <div class="mx-auto max-w-1200px px-4 sm:px-6 mt-8 flex gap-5 md:flex-row-reverse flex-col justify-center min-w-0">
             {getDecryptedNote() && (
               <div class="flex-1 mb-4 min-w-0">
-                <div class="flex items-center gap-2 mb-4 justify-between">
-                  <div class="text-muted-foreground">
-                    {t('view.note-content')}
+                <Card class="w-full sealed-surface border-border/80 rounded-xl shadow-sm overflow-hidden">
+                  <div class="flex items-center gap-2 px-4 py-2.5 border-b border-border/60 bg-muted/30 justify-between">
+                    <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                      <span class="i-tabler-lock-open text-emerald-600 dark:text-emerald-400 text-sm"></span>
+                      <span>{t('view.note-content')}</span>
+                    </div>
+                    <CopyButton text={getDecryptedNote()!} variant="secondary" />
                   </div>
-                  <CopyButton text={getDecryptedNote()!} variant="secondary" />
-                </div>
-
-                <Card class="w-full rounded-md shadow-sm mb-2">
-                  <CardContent class="p-6 overflow-x-auto max-w-100%">
-                    <pre data-test-id="note-content-display">
+                  <CardContent class="p-5 sm:p-6 overflow-x-auto max-w-100%">
+                    <pre class="font-mono text-sm leading-relaxed whitespace-pre-wrap break-words" data-test-id="note-content-display">
                       {getDecryptedNote()}
                     </pre>
                   </CardContent>

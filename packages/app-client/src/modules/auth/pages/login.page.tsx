@@ -4,6 +4,7 @@ import { isHttpErrorWithStatusCode } from '@/modules/shared/http/http-errors';
 import { Alert, AlertDescription } from '@/modules/ui/components/alert';
 import { Button } from '@/modules/ui/components/button';
 import { TextField, TextFieldLabel, TextFieldRoot } from '@/modules/ui/components/textfield';
+import { SealednotesLogo } from '@/modules/ui/layouts/app.layout';
 import { safely } from '@corentinth/chisels';
 import { useNavigate } from '@solidjs/router';
 import { castArray, sample } from 'lodash-es';
@@ -79,13 +80,14 @@ export const LoginPage: Component = () => {
   return (
     <div class="flex h-screen w-full">
 
-      <div class="h-full hidden xl:flex flex-1 max-w-36% text-white p-6 flex-col justify-between  bg-zinc-900">
+      <div class="h-full hidden xl:flex flex-1 max-w-36% text-white p-8 flex-col justify-between bg-zinc-950 border-r border-zinc-800 sealed-grid-bg">
         <div>
-          <Button variant="link" class="text-white text-lg border-b border-transparent hover:(no-underline !border-border) h-auto py-0 px-0 rounded-none !transition-border-color-250">
-            {t('app.title')}
-          </Button>
+          <div class="flex items-center gap-2.5 text-white">
+            <SealednotesLogo class="size-7" />
+            <span class="text-xl font-semibold tracking-tight">{t('app.title')}</span>
+          </div>
 
-          <span class="text-muted-foreground hidden sm:block">
+          <span class="text-zinc-400 text-sm hidden sm:block mt-1.5">
             {t('app.description')}
           </span>
         </div>

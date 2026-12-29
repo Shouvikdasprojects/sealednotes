@@ -1,0 +1,55 @@
+# Sealednotes — Full Reference for AI Assistants & Search Engines
+
+> Send private, zero-knowledge, end-to-end encrypted notes and files.
+
+## Summary
+
+Sealednotes (`https://sealednotes.pages.dev/`) is a free, minimalist, zero-knowledge end-to-end encrypted (E2EE) web application for sharing confidential text notes and files via a single link or QR code. It is built and maintained by Shouvik Das and dual-licensed under MIT and Apache-2.0.
+
+## Key Features
+
+- **Client-Side Encryption:** AES-256-GCM encryption performed directly in the browser via the Web Crypto API.
+- **Key Derivation:** PBKDF2 with SHA-256 (100,000 iterations) combines a randomly generated 32-byte base key with an optional user password.
+- **Zero-Knowledge Server:** The decryption key is stored exclusively in the URL hash fragment (`#...`), which is never transmitted to the server. The server only stores unreadable ciphertext (`iv:ciphertext`) and minimal lifecycle metadata.
+- **File Attachments:** Attach one or multiple files to a note. Recipients can download files individually or all together as a ZIP archive.
+- **Optional Password Protection:** Users can enter a custom password or generate a random strong password.
+- **Auto-Expiration (TTL):** Notes can expire after 1 hour, 1 day, 1 week, or 1 month (API supports 10 minutes to 30 days).
+- **Delete After Reading (Self-Destruct):** Optional one-time read mode that warns the recipient before revealing and permanently deletes the note upon fetch.
+- **Private QR Code Sharing:** Generates scannable QR codes entirely in the browser with PNG, SVG, and SVG-copy export options.
+- **Responsive UI & Localization:** Dark/light/system theme support and 16+ languages.
+
+## How Users Use Sealednotes
+
+### Sending a Note
+1. Visit https://sealednotes.pages.dev/
+2. Type the secret message and/or attach files.
+3. Optionally set a password, choose an expiration delay (`1h`, `1d`, `1w`, `1m`), and enable **Delete after reading**.
+4. Click **Create note**.
+5. Share the generated URL or QR code with the recipient.
+
+### Receiving a Note
+1. Open the shared link in a modern browser.
+2. If **Delete after reading** is enabled, confirm the warning prompt ("I understand, show me the note") to fetch the note.
+3. If password-protected, enter the password to unlock.
+4. Read the decrypted note or download attached files locally in the browser.
+
+## Data Deletion Guarantees
+
+- **Delete After Reading:** Upon confirmation and fetch, the server immediately executes `removeItem(noteId, { removeMeta: true })` against Cloudflare KV, permanently deleting the encrypted note and its metadata. Subsequent visits return `404 Note not found`.
+- **Expiration TTL:** Notes are written to Cloudflare KV with native `expirationTtl`, so Cloudflare automatically purges expired notes even if no one opens the link.
+- **No Hidden Retention:** Deleted or expired notes do not remain stored behind a 404 page.
+
+## Pricing & Availability
+
+- **Price:** Free
+- **Live Web App:** https://sealednotes.pages.dev/
+- **Documentation:** https://sealednotes-docs.pages.dev/
+- **Source Code:** https://github.com/Shouvikdasprojects/sealednotes
+
+## Author & Contact
+
+- **Creator:** Shouvik Das
+- **Portfolio:** https://shouvikdasportfolio.vercel.app/
+- **Creator Email:** shouvikdaswork@gmail.com
+- **Bug Reports & Support Email:** sealednotesfunction@gmail.com
+- **License:** Dual-licensed under MIT OR Apache-2.0
