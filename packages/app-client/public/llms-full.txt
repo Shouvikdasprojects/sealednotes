@@ -43,7 +43,8 @@ Sealednotes (`https://sealednotes.pages.dev/`) is a free, minimalist, zero-knowl
 
 - **Price:** Free
 - **Live Web App:** https://sealednotes.pages.dev/
-- **Documentation:** https://sealednotes-docs.pages.dev/
+- **Documentation:** https://sealednotes.pages.dev/docs
+- **CLI Guide:** https://sealednotes.pages.dev/docs/cli
 - **Source Code:** https://github.com/Shouvikdasprojects/sealednotes
 
 ## Author & Contact

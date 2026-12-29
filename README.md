@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://sealednotes.pages.dev">Live App</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://sealednotes-docs.pages.dev">Documentation</a>
+  <a href="https://sealednotes.pages.dev/docs">Documentation</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
   <a href="mailto:sealednotesfunction@gmail.com?subject=Sealednotes%20Bug%20Report">Report a Bug</a>
 </p>

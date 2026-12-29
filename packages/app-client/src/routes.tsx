@@ -1,6 +1,7 @@
 import { A, type RouteDefinition } from '@solidjs/router';
 import { LoginPage } from './modules/auth/pages/login.page';
 import { getConfig } from './modules/config/config.provider';
+import { DocsPage } from './modules/docs/pages/docs.page';
 import { NOTE_ID_REGEX } from './modules/notes/notes.constants';
 import { buildViewNotePagePath } from './modules/notes/notes.models';
 import { CreateNotePage } from './modules/notes/pages/create-note.page';
@@ -21,6 +22,14 @@ export function getRoutes(): RouteDefinition[] {
         {
           path: '/',
           component: CreateNotePage,
+        },
+        {
+          path: '/docs',
+          component: DocsPage,
+        },
+        {
+          path: '/docs/:section',
+          component: DocsPage,
         },
         {
           path: viewNotePath,

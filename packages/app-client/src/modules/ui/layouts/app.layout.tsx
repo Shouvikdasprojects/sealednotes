@@ -1,7 +1,6 @@
 import { authStore } from '@/modules/auth/auth.store';
 import { buildTimeConfig } from '@/modules/config/config.constants';
 import { getConfig } from '@/modules/config/config.provider';
-import { buildDocUrl } from '@/modules/docs/docs.models';
 import { useI18n } from '@/modules/i18n/i18n.provider';
 import { useNoteContext } from '@/modules/notes/notes.context';
 import { cn } from '@/modules/shared/style/cn';
@@ -194,12 +193,12 @@ export const Navbar: Component = () => {
               </DropdownMenuSub>
 
               {/* Default items */}
-              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" target="_blank" href={buildDocUrl({ path: '/' })}>
+              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" href="/docs">
                 <div class="i-tabler-file-text text-lg"></div>
                 {t('navbar.settings.documentation')}
               </DropdownMenuItem>
 
-              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" target="_blank" href={buildDocUrl({ path: '/integrations/cli' })}>
+              <DropdownMenuItem as="a" class="flex items-center gap-2 cursor-pointer" href="/docs/cli">
                 <div class="i-tabler-terminal text-lg"></div>
                 {t('navbar.settings.cli')}
               </DropdownMenuItem>
@@ -274,7 +273,7 @@ export const AppLayout: ParentComponent = (props) => {
           <div class="i-tabler-alert-triangle text-base hidden lg:inline-block vertical-mid mr-2"></div>
           {t('insecureContextWarning.description')}
           {' '}
-          <a href={buildDocUrl({ path: '/self-hosting/troubleshooting#why-do-i-see-a-warning-about-insecure-connexion' })} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary transition">
+          <a href="/docs/faq" class="underline hover:text-primary transition">
             {t('insecureContextWarning.learn-more')}
           </a>
         </div>

@@ -8,7 +8,8 @@ Sealednotes is a free, open-source web application created by Shouvik Das. All n
 
 - [Live App](https://sealednotes.pages.dev/): Create and view encrypted notes in the browser
 - [Full LLM Reference](https://sealednotes.pages.dev/llms-full.txt): Detailed overview of features, encryption, deletion, and usage
-- [Documentation](https://sealednotes-docs.pages.dev/): User and integration docs
+- [Documentation](https://sealednotes.pages.dev/docs): Getting started, security, auto-deletion, and FAQ
+- [CLI Guide](https://sealednotes.pages.dev/docs/cli): Terminal usage guide
 - [GitHub Repository](https://github.com/Shouvikdasprojects/sealednotes): Source code (dual-licensed MIT or Apache-2.0)
 - [Author Portfolio](https://shouvikdasportfolio.vercel.app/): Shouvik Das
 
